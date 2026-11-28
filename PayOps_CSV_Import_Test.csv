@@ -1,0 +1,10 @@
+﻿Transaction ID,Merchant,Method,Details,Amount USD,Risk Score,Status,Date
+TXN-90001,Aspen Commerce,Card,International · Online,1250.00,80,Held,"Nov 22, 2026"
+TXN-90002,Beacon Market,Wallet,Returning device,540.00,47,Settled,"Nov 22, 2026"
+TXN-90003,Cedar Analytics,ACH,Known beneficiary,8200.00,10,Settled,"Nov 21, 2026"
+TXN-90004,Delta Logistics,RTP,New beneficiary,12750.00,76,Held,"Nov 21, 2026"
+TXN-90005,Elm Studio,Card,Domestic · Online,320.00,14,Settled,"Nov 20, 2026"
+TXN-90006,Fox Digital,Wallet,Invalid wallet ID,95.00,0,Rejected,"Nov 20, 2026"
+TXN-90007,Granite Tech,Card,Domestic · In-store,1800.00,65,Settled,"Nov 19, 2026"
+TXN-90008,Harbor Services,RTP,Known beneficiary,2400.00,5,Settled,"Nov 18, 2026"
+TXN-90009,Indigo Health,ACH,Known beneficiary,660.00,40,Settled,"Nov 17, 2026"

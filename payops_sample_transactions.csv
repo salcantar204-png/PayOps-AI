@@ -1,0 +1,13 @@
+Transaction ID,Merchant,Method,Details,Amount USD,Risk Score,Status,Date
+"TXN-24091","Atlas Media","Card","International · Online","3000.00","75","Held","Nov 14, 2026"
+"TXN-24092","Union Retail","Card","Domestic · In-store","500.00","0","Settled","Nov 14, 2026"
+"TXN-24093","Orbit Digital","Wallet","New device","1200.00","70","Held","Nov 14, 2026"
+"TXN-24094","Elm Supplies","Wallet","New device","800.00","45","Settled","Nov 14, 2026"
+"TXN-24095","Northstar LLC","RTP","New beneficiary","30000.00","75","Held","Nov 13, 2026"
+"TXN-24096","Sterling Payroll","ACH","Known beneficiary","30000.00","25","Settled","Nov 13, 2026"
+"TXN-24097","Crest Financial","Card","Above transaction limit","11000.00","0","Rejected","Nov 13, 2026"
+"TXN-24098","Luna Design","Card","Domestic · Online","760.00","22","Settled","Nov 12, 2026"
+"TXN-24099","Nova Services","ACH","Known beneficiary","4500.00","10","Settled","Nov 12, 2026"
+"TXN-24100","Bright Works","Wallet","Returning device","215.00","13","Settled","Nov 12, 2026"
+"TXN-24101","Peak Commerce","Card","Online · International","1850.00","68","Settled","Nov 11, 2026"
+"TXN-24102","Greenfield Co.","RTP","Known beneficiary","9250.00","18","Settled","Nov 11, 2026"

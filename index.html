@@ -1,0 +1,181 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="PayOps AI Operations Assistant - class demonstration dashboard with Botpress webchat.">
+  <title>PayOps | Payment Operations Workspace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 22-1.8-.7C5.9 19.7 4 17 4 12V5l8-3 8 3v7c0 5-1.9 7.7-6.2 9.3L12 22Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 17v-6m6 6V5m6 12V9"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="14" rx="4"/><path d="M12 3v4M9 3h6M8 13h.01M16 13h.01M9 17c1.6 1.4 4.4 1.4 6 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m7 14 5-5 5 5M12 9v11"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3ZM12 9v5m0 3h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">P<span>·</span></span><div><strong>PayOps</strong><small>OPERATIONS SUITE</small></div></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard" aria-current="page"><svg class="icon"><use href="#i-grid"/></svg>Overview</button>
+        <button class="nav-link" data-view="transactions"><svg class="icon"><use href="#i-arrows"/></svg>Transactions</button>
+        <button class="nav-link" data-view="fraud"><svg class="icon"><use href="#i-shield"/></svg>Fraud review <span class="nav-count" id="risk-nav-count">0</span></button>
+        <button class="nav-link" data-view="settlements"><svg class="icon"><use href="#i-chart"/></svg>Settlements</button>
+        <button class="nav-link" data-view="audit"><svg class="icon"><use href="#i-list"/></svg>Audit log</button>
+      </nav>
+      <div class="workspace-label bottom-group-label">YOUR AI COPILOT</div>
+      <nav class="side-nav" aria-label="AI navigation">
+        <button class="nav-link ai-link" data-view="assistant"><svg class="icon"><use href="#i-bot"/></svg>PayOps AI <span class="nav-ai-pill">AI</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="pilot-card"><div class="pilot-icon"><svg class="icon"><use href="#i-bot"/></svg></div><strong>Need a hand?</strong><p>Your PayOps assistant can explain payment fees, risk rules and escalation steps.</p><button id="sidebar-chat" class="pilot-button" type="button">Open AI assistant <svg class="icon tiny"><use href="#i-arrow-right"/></svg></button></div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Toggle navigation"><svg class="icon"><use href="#i-menu"/></svg></button><span class="crumb">Workspace</span><span class="crumb-sep">/</span><strong id="crumb-title">Overview</strong></div>
+        <div class="topbar-right"><span class="demo-tag"><span></span> Demo environment</span></div>
+      </header>
+
+      <main id="main-content">
+        <section class="view active" id="view-dashboard" aria-labelledby="dash-title">
+          <div class="heading-row"><div><p class="eyebrow">PAYMENT OPERATIONS / OVERVIEW</p><h1 id="dash-title">Good to see you, team</h1><p class="heading-sub">Here’s what’s happening across your sample payment operations.</p></div><div class="heading-actions"><button class="button button-light" data-export="transactions"><svg class="icon"><use href="#i-download"/></svg> Export sample CSV</button></div></div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="dash-grid">
+            <section class="panel chart-panel"><div class="panel-header"><div><h2>Payment activity</h2><p>Illustrative volume over the last 7 sample days</p></div><span class="soft-tag">Sample week</span></div><div id="volume-chart" class="volume-chart" aria-label="Illustrative weekly payment volume"></div></section>
+            <section class="panel risk-panel"><div class="panel-header"><div><h2>Risk distribution</h2><p>Current sample transactions</p></div></div><div class="risk-donut-wrap"><div class="donut" id="risk-donut"><div class="donut-center"><strong id="donut-total">0</strong><span>payments</span></div></div></div><div class="risk-legend" id="risk-legend"></div></section>
+          </div>
+          <div class="dashboard-bottom">
+            <section class="panel recent-panel"><div class="panel-header"><div><h2>Recent transactions</h2><p>Most recent entries from demonstration data</p></div><button class="text-link" data-view="transactions">View all <svg class="icon tiny"><use href="#i-arrow-right"/></svg></button></div><div class="table-scroll"><table class="data-table"><thead><tr><th>TRANSACTION</th><th>AMOUNT</th><th>RISK</th><th>STATUS</th></tr></thead><tbody id="recent-tbody"></tbody></table></div></section>
+            <section class="ai-promo"><div class="ai-orb"><svg class="icon"><use href="#i-bot"/></svg></div><span class="ai-promo-kicker">MEET YOUR COPILOT</span><h2>Make sense of every payment.</h2><p>Ask your Botpress agent about processing fees, risk scores, policy rules, and escalation guidance.</p><button class="button button-white" data-chat-open>Chat with PayOps AI <svg class="icon tiny"><use href="#i-arrow-right"/></svg></button><small>Uses your existing published Botpress agent</small></section>
+          </div>
+        </section>
+
+        <section class="view" id="view-transactions" aria-labelledby="tx-title">
+          <div class="heading-row">
+            <div>
+              <p class="eyebrow">PAYMENT OPERATIONS / ACTIVITY</p>
+              <h1 id="tx-title">Transactions</h1>
+              <p class="heading-sub">Review sample payment activity, categories, amounts and risk levels.</p>
+            </div>
+            <div class="heading-actions" style="gap:8px;flex-wrap:wrap">
+              <button class="button button-light" id="import-csv" type="button">
+                <svg class="icon"><use href="#i-arrow-up"/></svg> Import CSV
+              </button>
+              <button class="button button-light" id="restore-sample" type="button">
+                Restore sample data
+              </button>
+              <button class="button button-light" data-export="transactions">
+                <svg class="icon"><use href="#i-download"/></svg> Export CSV
+              </button>
+              <input type="file" id="csv-file-input" accept=".csv,text/csv" hidden aria-label="Choose a transaction CSV file">
+            </div>
+          </div>
+          <div class="panel data-panel">
+            <div class="table-controls">
+              <label class="search-box">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input type="search" id="tx-search" placeholder="Search ID, merchant or payment type" aria-label="Search transactions">
+              </label>
+              <label class="select-wrap">
+                <span>Show</span>
+                <select id="tx-filter" aria-label="Filter transactions">
+                  <option value="all">All statuses</option>
+                  <option value="Settled">Settled</option>
+                  <option value="Held">Held</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </label>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table full-table">
+                <thead>
+                  <tr>
+                    <th>TRANSACTION ID</th>
+                    <th>PAYMENT DETAILS</th>
+                    <th>AMOUNT</th>
+                    <th>RISK SCORE</th>
+                    <th>STATUS</th>
+                    <th>DATE</th>
+                  </tr>
+                </thead>
+                <tbody id="transactions-tbody"></tbody>
+              </table>
+            </div>
+            <div class="table-footer" id="tx-table-footer"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-fraud" aria-labelledby="fraud-title">
+          <div class="heading-row"><div><p class="eyebrow">RISK MANAGEMENT / REVIEW QUEUE</p><h1 id="fraud-title">Fraud review</h1><p class="heading-sub">Inspect simulated held transactions. Only human analysts make final payment decisions.</p></div><span class="soft-tag">Human-in-the-loop</span></div>
+          <div class="review-metrics" id="review-metrics"></div>
+          <div class="panel data-panel">
+            <div class="panel-header"><div><h2>Items requiring attention</h2><p>Sample transactions with elevated risk</p></div></div>
+            <div id="fraud-list" class="fraud-list"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-settlements" aria-labelledby="settle-title">
+          <div class="heading-row"><div><p class="eyebrow">FINANCE / REPORTING</p><h1 id="settle-title">Settlement summary</h1><p class="heading-sub">A sample reporting view calculated from the dashboard's demonstration records.</p></div><button class="button button-light" data-export="settlement"><svg class="icon"><use href="#i-download"/></svg> Download summary</button></div>
+          <div class="settlement-layout">
+            <div class="panel padded-panel"><div class="panel-header"><div><h2>Sample settlement breakdown</h2><p>All values are illustrative; not bank reconciliation data</p></div></div><div id="settlement-breakdown"></div></div>
+            <div class="panel padded-panel settlement-side"><div class="settle-highlight"><div class="settle-circle"><svg class="icon"><use href="#i-chart"/></svg></div><p>Settled sample volume</p><h2 id="settled-volume">$0</h2><span id="settled-count">0 settled transactions</span></div><div class="policy-tip"><svg class="icon"><use href="#i-info"/></svg><p>In this demo, held and rejected payments are excluded from the settled volume. Figures are based on the displayed sample dataset only.</p></div></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-audit" aria-labelledby="audit-title">
+          <div class="heading-row"><div><p class="eyebrow">OPERATIONS / TRACEABILITY</p><h1 id="audit-title">Activity log</h1><p class="heading-sub">Local demonstration activity recorded in this browser session.</p></div><button class="button button-light" id="clear-audit">Reset demo log</button></div>
+          <div class="panel data-panel"><div id="audit-list" class="audit-list"></div></div>
+        </section>
+
+        <section class="view" id="view-assistant" aria-labelledby="assistant-title">
+          <div class="heading-row"><div><p class="eyebrow">YOUR AI COPILOT</p><h1 id="assistant-title">PayOps AI Assistant</h1><p class="heading-sub">Your existing Botpress agent, now accessible from the operations workspace.</p></div></div>
+          <div class="assistant-hero"><div class="assistant-spark"><svg class="icon"><use href="#i-bot"/></svg></div><div><span class="assist-kicker">POWERED BY BOTPRESS</span><h2>Ask better questions. Get clearer answers.</h2><p>Use your existing agent for rules, payment fees, fraud-risk explanations and human escalation guidance. It uses its own Botpress knowledge and configuration—not this page’s simulated dataset.</p><button class="button button-primary" data-chat-open><svg class="icon"><use href="#i-bot"/></svg> Open PayOps AI chat</button></div></div>
+          <div class="panel prompt-panel">
+            <div class="panel-header"><div><h2>Try these demo questions</h2><p>Click a question to copy it, then paste into the Botpress chat.</p></div></div>
+            <div class="prompt-grid">
+              <button class="prompt-option" data-prompt="What is the maximum card transaction amount in PayOps?">What is the card transaction limit? <svg class="icon"><use href="#i-copy"/></svg></button>
+              <button class="prompt-option" data-prompt="How does PayOps classify a transaction with a risk score of 75?">Explain a risk score of 75 <svg class="icon"><use href="#i-copy"/></svg></button>
+              <button class="prompt-option" data-prompt="Explain how PayOps calculates the fee on a $3,000 international online card payment.">Explain a sample payment fee <svg class="icon"><use href="#i-copy"/></svg></button>
+              <button class="prompt-option" data-prompt="When should a PayOps transaction be escalated to a human analyst?">When should a payment be escalated? <svg class="icon"><use href="#i-copy"/></svg></button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span aria-hidden="true"></span>
+        <span>Sample data only · No live payments</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <button class="mobile-scrim" id="mobile-scrim" aria-label="Close navigation"></button>
+
+  <!-- BOTPRESS WEBCHAT INTEGRATION -->
+  <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
+  <script src="app.js"></script>
+  <script src="https://files.bpcontent.cloud/2026/11/14/17/20261114175221-Q0VHSEEP.js" defer></script>
+</body>
+</html>
